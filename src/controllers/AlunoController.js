@@ -1,5 +1,6 @@
 import Aluno from '../models/Aluno.js';
 import Foto from '../models/Foto.js';
+
 class AlunoController {
   async index(req, res) {
     try {
@@ -22,8 +23,10 @@ class AlunoController {
           attributes: ['id', 'url', 'filename'],
         },
       });
+
       return res.json(alunos);
     } catch (e) {
+      console.error(e);
       return res.status(400).json({
         errors: e.errors
           ? e.errors.map((err) => err.message)
@@ -35,8 +38,11 @@ class AlunoController {
   async store(req, res) {
     try {
       const novoAluno = await Aluno.create(req.body);
+
       return res.json(novoAluno);
     } catch (e) {
+      console.error(e);
+
       return res.status(400).json({
         errors: e.errors
           ? e.errors.map((err) => err.message)
@@ -83,6 +89,8 @@ class AlunoController {
 
       return res.json(aluno);
     } catch (e) {
+      console.error(e);
+
       return res.status(400).json({
         errors: e.errors
           ? e.errors.map((err) => err.message)
@@ -110,8 +118,11 @@ class AlunoController {
       }
 
       const alunoAtualizado = await aluno.update(req.body);
+
       return res.json(alunoAtualizado);
     } catch (e) {
+      console.error(e);
+
       return res.status(400).json({
         errors: e.errors
           ? e.errors.map((err) => err.message)
@@ -139,10 +150,13 @@ class AlunoController {
       }
 
       await aluno.destroy();
+
       return res.json({
         apagado: true,
       });
     } catch (e) {
+      console.error(e);
+
       return res.status(400).json({
         errors: e.errors
           ? e.errors.map((err) => err.message)

@@ -12,6 +12,14 @@ class TokenController {
         });
       }
 
+      const secret = process.env.TOKEN_SECURITY;
+
+      if (!secret) {
+        return res.status(500).json({
+          errors: ['Configuração de segurança não encontrada.'],
+        });
+      }
+
       const user = await User.findOne({ where: { email } });
 
       if (!user) {
@@ -27,13 +35,11 @@ class TokenController {
       }
 
       const { id } = user;
-      const token = jwt.sign(
-        { id, email },
-        process.env.TOKEN_SECURITY || 'SECRET_RESERVA',
-        {
-          expiresIn: process.env.TOKEN_VALIDAD || '7d',
-        },
-      );
+
+      const token = jwt.sign({ id, email: user.email }, secret, {
+        expiresIn: process.env.TOKEN_VALIDADE || '7d',
+        algorithm: 'HS256',
+      });
 
       return res.json({
         token,
@@ -44,11 +50,13 @@ class TokenController {
         },
       });
     } catch (e) {
-      console.log('Erro interno no TokenController:', e.message);
-      return res.status(400).json({
+      console.error('Erro interno no TokenController:', e);
+
+      return res.status(500).json({
         errors: ['Erro interno no servidor ao gerar o token.'],
       });
     }
   }
 }
+
 export default new TokenController();
