@@ -4,9 +4,9 @@ API REST desenvolvida com **Node.js e Express**, utilizando **Sequelize e MariaD
 
 Este projeto funciona como backend do Sistema Escolar, fornecendo os serviços necessários para cadastro, consulta, atualização e exclusão de alunos, gerenciamento de usuários, autenticação e armazenamento de fotos.
 
-**API em produção:** https://api.magnovgomes.me
-
-**Hospedagem:** Microsoft Azure
+- **API em produção:** [https://api.magnovgomes.me](https://api.magnovgomes.me)
+- **Frontend integrado:** [Sistema Escolar (React)](https://github.com/udemy-web-fullstack/ProjEscola) | [Aplicação em produção](https://escola.magnovgomes.me)
+- **Hospedagem:** Microsoft Azure
 
 ## Objetivo do projeto
 
@@ -106,8 +106,8 @@ As principais tabelas são:
 | Tabela | Descrição |
 |---|---|
 | `alunos` | Armazena os dados dos alunos. |
-| `user` | Armazena os dados dos usuários e autenticação. |
-| `foto` | Armazena os dados das fotos dos alunos. |
+| `users` | Armazena os dados dos usuários e autenticação. |
+| `fotos` | Armazena os dados das fotos dos alunos. |
 
 ### Relacionamentos
 
@@ -206,9 +206,15 @@ APP_PORT=3001
 
 Configure os valores conforme o ambiente utilizado.
 
-O banco de dados MariaDB e sua estrutura de tabelas devem estar preparados antes da execução da aplicação, conforme as migrations do projeto.
+### 5. Executar as migrations do banco de dados
 
-### 5. Executar a aplicação
+Com o banco de dados criado no MariaDB, execute as migrations para gerar as tabelas:
+
+```bash
+npx sequelize db:migrate
+```
+
+### 6. Executar a aplicação
 
 Para iniciar em ambiente de desenvolvimento:
 
@@ -228,6 +234,14 @@ A API será executada na porta definida pela variável `APP_PORT`.
 
 A API REST está publicada no **Microsoft Azure**, utilizando o domínio:
 
-https://api.magnovgomes.me
+- [https://api.magnovgomes.me](https://api.magnovgomes.me)
 
-O ambiente de produção utiliza MariaDB hospedado no Azure para persistência
+O ambiente de produção utiliza MariaDB hospedado no Azure para persistência dos dados.
+
+## Autor
+
+**Claudemagno Vargas Gomes (Magno)**
+
+- **Portfólio:** [magnovgomes.me](https://magnovgomes.me)
+- **GitHub:** [github.com/magnovgomes74](https://github.com/magnovgomes74)
+- **LinkedIn:** [linkedin.com/in/claudemagno-vargas-gomes](https://www.linkedin.com/in/claudemagno-vargas-gomes)
