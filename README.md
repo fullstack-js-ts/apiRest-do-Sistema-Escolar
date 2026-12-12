@@ -4,6 +4,10 @@ API REST desenvolvida com **Node.js e Express**, utilizando **Sequelize e MariaD
 
 Este projeto funciona como backend do Sistema Escolar, fornecendo os serviços necessários para cadastro, consulta, atualização e exclusão de alunos, gerenciamento de usuários, autenticação e armazenamento de fotos.
 
+**API em produção:** https://api.magnovgomes.me
+
+**Hospedagem:** Microsoft Azure
+
 ## Objetivo do projeto
 
 O objetivo é disponibilizar uma API REST para integração com o frontend do Sistema Escolar, permitindo a comunicação entre as aplicações por meio de requisições HTTP e respostas em formato JSON.
@@ -94,6 +98,8 @@ src/
 ## Banco de dados
 
 O projeto utiliza **MariaDB**, com Sequelize como ORM.
+
+Na implantação em produção, o banco de dados MariaDB está hospedado no **Microsoft Azure**, permitindo o armazenamento e gerenciamento dos dados utilizados pelo Sistema Escolar.
 
 As principais tabelas são:
 
@@ -218,21 +224,10 @@ npm start
 
 A API será executada na porta definida pela variável `APP_PORT`.
 
-## Integração com o Sistema Escolar
+## Hospedagem e ambiente de produção
 
-Esta API é responsável pelo processamento e armazenamento dos dados utilizados pelo frontend do Sistema Escolar.
+A API REST está publicada no **Microsoft Azure**, utilizando o domínio:
 
-A comunicação entre frontend e backend ocorre por meio de requisições HTTP. Os dados são disponibilizados em formato JSON, enquanto as imagens são servidas por uma rota específica.
+https://api.magnovgomes.me
 
-## Autor
-
-**Magno V Gomes**
-
-Desenvolvedor de Software Júnior | Full Stack | JavaScript | TypeScript | Java | Salesforce
-
-- GitHub: https://github.com/magnovgomes74
-- Portfólio: https://magnovgomes.me
-
-## Repositório
-
-https://github.com/udemy-web-fullstack/api-escola
+O ambiente de produção utiliza MariaDB hospedado no Azure para persistência
