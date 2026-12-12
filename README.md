@@ -1,164 +1,68 @@
-# API REST — Sistema Escolar
+# Sistema Escolar — Frontend
 
-API REST desenvolvida com **Node.js e Express**, utilizando **Sequelize e MariaDB** para gerenciamento de dados.
+Aplicação front-end desenvolvida com **React e Vite** para gerenciamento escolar, integrada à **API REST — Sistema Escolar** (`api.magnovgomes.me`).
 
-Este projeto funciona como backend do Sistema Escolar, fornecendo os serviços necessários para cadastro, consulta, atualização e exclusão de alunos, gerenciamento de usuários, autenticação e armazenamento de fotos.
+O sistema oferece interface para visualização, cadastro, edição e exclusão de alunos, upload de fotos de perfil, além de cadastro e autenticação de usuários com persistência de sessão via Redux.
 
-- **API em produção:** [https://api.magnovgomes.me](https://api.magnovgomes.me)
-- **Frontend integrado:** [Sistema Escolar (React)](https://github.com/udemy-web-fullstack/ProjEscola) | [Aplicação em produção](https://escola.magnovgomes.me)
+- **Aplicação em produção:** [https://escola.magnovgomes.me](https://escola.magnovgomes.me)
+- **Backend integrado:** [API REST — Sistema Escolar](https://github.com/udemy-web-fullstack/api-escola) | [API em produção](https://api.magnovgomes.me)
 - **Hospedagem:** Microsoft Azure
 
 ## Objetivo do projeto
 
-O objetivo é disponibilizar uma API REST para integração com o frontend do Sistema Escolar, permitindo a comunicação entre as aplicações por meio de requisições HTTP e respostas em formato JSON.
-
-O projeto também implementa autenticação com JSON Web Token (JWT), criptografia de senhas e upload de imagens.
+Construir uma Single Page Application (SPA) moderna, responsiva e desacoplada do back-end, consumindo uma API REST protegida por JWT para gerenciar dados acadêmicos e controle de acesso de usuários.
 
 ## Tecnologias utilizadas
 
-- Node.js
-- JavaScript (ES Modules)
-- Express
-- Sequelize
-- MariaDB
-- JWT (JSON Web Token)
-- bcryptjs
-- Multer
-- CORS
-- Helmet
-- dotenv
+- React
+- Vite
+- JavaScript (ES6+)
+- React Router DOM
+- Redux & Redux-Saga (gerenciamento de estado e efeitos colaterais)
+- Redux Persist (persistência da sessão autenticada)
+- Axios (requisições HTTP e interceptors)
+- Styled Components (estilização baseada em componentes)
+- React Toastify (notificações e feedback visual)
+- React Icons
+- ESLint & Prettier
 
 ## Estrutura do projeto
 
 ```text
 src/
-├── config/
-│   ├── appConfig.js
-│   ├── database.js
-│   └── multerConfig.js
-├── controllers/
-│   ├── AlunoController.js
-│   ├── FotoController.js
-│   ├── HomeController.js
-│   ├── TokenController.js
-│   └── UserController.js
-├── database/
-│   └── index.js
-├── middlewares/
-│   └── loginRequired.js
-├── models/
-│   ├── Aluno.js
-│   ├── Foto.js
-│   └── User.js
-├── routes/
-│   ├── alunoRoutes.js
-│   ├── fotoRoutes.js
-│   ├── homeRoutes.js
-│   ├── tokenRoutes.js
-│   └── userRoutes.js
-├── app.js
-└── server.js
+├── assets/          # Imagens e recursos estáticos
+├── components/      # Componentes reutilizáveis (Header, Loading, etc.)
+├── config/          # Configurações de cores e constantes da aplicação
+├── pages/           # Páginas da aplicação (Alunos, Aluno, Fotos, Login, Register, Page404)
+├── routes/          # Configuração de rotas públicas e privadas (MyRoute)
+├── services/        # Instância configurada do Axios e histórico de navegação
+├── store/           # Configuração do Redux, Redux-Saga e Redux Persist
+├── styles/          # Estilos globais (GlobalStyles)
+├── App.jsx          # Componente raiz da aplicação
+└── main.jsx         # Ponto de entrada do React + Vite
 ```
 
 ## Funcionalidades
 
+### Autenticação e controle de acesso
+
+- Cadastro de novos usuários.
+- Login com e-mail e senha integrado ao endpoint `/tokens/` da API.
+- Armazenamento e persistência do token JWT no estado global (Redux Persist).
+- Proteção de rotas privadas (`MyRoute`), redirecionando usuários não autenticados para a tela de login.
+- Atualização de dados cadastrais do usuário logado.
+
 ### Gerenciamento de alunos
 
-- Listagem de alunos.
-- Consulta de aluno por ID.
-- Cadastro de alunos.
-- Atualização de dados.
-- Exclusão de alunos.
-- Consulta das fotos associadas aos alunos.
+- Listagem geral de alunos com exibição de foto de perfil.
+- Cadastro de novos alunos (nome, sobrenome, e-mail, idade, peso e altura).
+- Edição e exclusão de registros de alunos existentes (acesso restrito a usuários autenticados).
+- Validação de formulários no front-end com feedback visual via notificações (`React Toastify`).
 
-### Gerenciamento de usuários
+### Upload de fotos
 
-- Cadastro de usuários.
-- Autenticação por e-mail e senha.
-- Atualização de dados do usuário autenticado.
-- Exclusão do usuário autenticado.
-- Criptografia de senhas com bcryptjs.
-
-### Autenticação e segurança
-
-- Geração de tokens JWT.
-- Validação de tokens por middleware.
-- Proteção de rotas que exigem autenticação.
-- Configuração de CORS.
-- Utilização do Helmet para cabeçalhos HTTP de segurança.
-
-### Gerenciamento de fotos
-
-- Upload de imagens utilizando Multer.
-- Aceita arquivos PNG e JPEG.
-- Armazenamento local em `uploads/images`.
-- Associação das fotos aos registros de alunos.
-- Disponibilização das imagens por meio da rota `/images/`.
-
-## Banco de dados
-
-O projeto utiliza **MariaDB**, com Sequelize como ORM.
-
-Na implantação em produção, o banco de dados MariaDB está hospedado no **Microsoft Azure**, permitindo o armazenamento e gerenciamento dos dados utilizados pelo Sistema Escolar.
-
-As principais tabelas são:
-
-| Tabela | Descrição |
-|---|---|
-| `alunos` | Armazena os dados dos alunos. |
-| `users` | Armazena os dados dos usuários e autenticação. |
-| `fotos` | Armazena os dados das fotos dos alunos. |
-
-### Relacionamentos
-
-- Um aluno pode possuir várias fotos.
-- Cada foto pode estar associada a um aluno.
-- O relacionamento utiliza a chave estrangeira `aluno_id`.
-
-O projeto possui migrations para criação e alteração das tabelas, além de um Seeder para inserir usuários de teste.
-
-## Endpoints da API
-
-Os endpoints disponíveis são:
-
-| Método | Rota | Descrição | Autenticação |
-|---|---|---|---|
-| GET | `/` | Rota inicial | Não |
-| POST | `/users/` | Cadastro de usuário | Não |
-| PUT | `/users/` | Atualização do usuário autenticado | Sim |
-| DELETE | `/users/` | Exclusão do usuário autenticado | Sim |
-| POST | `/tokens/` | Autenticação e geração de token | Não |
-| GET | `/alunos/` | Listagem de alunos | Não |
-| GET | `/alunos/:id` | Consulta de aluno | Não |
-| POST | `/alunos/` | Cadastro de aluno | Sim |
-| PUT | `/alunos/:id` | Atualização de aluno | Sim |
-| DELETE | `/alunos/:id` | Exclusão de aluno | Sim |
-| POST | `/fotos/` | Upload de foto | Sim |
-
-As rotas protegidas exigem um token JWT válido no cabeçalho HTTP `Authorization`, utilizando o formato:
-
-```http
-Authorization: Bearer SEU_TOKEN
-```
-
-## Upload de imagens
-
-O envio de fotos é realizado pelo endpoint:
-
-```http
-POST /fotos/
-```
-
-A requisição utiliza `multipart/form-data` e recebe os seguintes campos:
-
-| Campo | Descrição |
-|---|---|
-| `foto` | Arquivo da imagem. |
-| `aluno_id` | Identificador do aluno associado. |
-
-Os formatos aceitos são PNG e JPEG.
-
-As imagens são armazenadas localmente na pasta `uploads/images` e disponibilizadas pela API.
+- Envio e atualização da foto de perfil do aluno via `multipart/form-data`.
+- Pré-visualização imediata da imagem selecionada antes do envio.
 
 ## Configuração e execução
 
@@ -166,18 +70,18 @@ As imagens são armazenadas localmente na pasta `uploads/images` e disponibiliza
 
 - Node.js
 - npm
-- MariaDB
+- Instância da [API REST — Sistema Escolar](https://github.com/udemy-web-fullstack/api-escola) em execução (local ou em produção)
 
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/udemy-web-fullstack/api-escola.git
+git clone [https://github.com/udemy-web-fullstack/ProjEscola.git](https://github.com/udemy-web-fullstack/ProjEscola.git)
 ```
 
 ### 2. Acessar a pasta do projeto
 
 ```bash
-cd api-escola
+cd ProjEscola
 ```
 
 ### 3. Instalar as dependências
@@ -186,57 +90,33 @@ cd api-escola
 npm install
 ```
 
-### 4. Configurar as variáveis de ambiente
+### 4. Configurar o endereço da API
 
-Crie um arquivo `.env` na raiz do projeto:
+Caso deseje apontar para uma instância local da API em vez do servidor de produção, configure a `baseURL` no arquivo de serviço do Axios (`src/services/axios.js`) ou via variável de ambiente no arquivo `.env`:
 
 ```env
-DATABASE=escola
-DATABASE_HOST=localhost
-DATABASE_PORT=3306
-DATABASE_USERNAME=seu_usuario
-DATABASE_PASSWORD=sua_senha
-
-TOKEN_SECURITY=sua_chave_secreta
-TOKEN_VALIDAD=7d
-
-APP_URL=http://localhost:3001
-APP_PORT=3001
+VITE_API_URL=http://localhost:3001
 ```
 
-Configure os valores conforme o ambiente utilizado.
+### 5. Executar a aplicação
 
-### 5. Executar as migrations do banco de dados
-
-Com o banco de dados criado no MariaDB, execute as migrations para gerar as tabelas:
-
-```bash
-npx sequelize db:migrate
-```
-
-### 6. Executar a aplicação
-
-Para iniciar em ambiente de desenvolvimento:
+Para iniciar o servidor de desenvolvimento (Vite):
 
 ```bash
 npm run dev
 ```
 
-Para iniciar a aplicação:
+Para gerar o build de produção:
 
 ```bash
-npm start
+npm run build
 ```
-
-A API será executada na porta definida pela variável `APP_PORT`.
 
 ## Hospedagem e ambiente de produção
 
-A API REST está publicada no **Microsoft Azure**, utilizando o domínio:
+O front-end está publicado em servidor Linux (Ubuntu) na **Microsoft Azure**, servido como build estático pelo **Nginx** com certificado SSL/HTTPS sob o domínio:
 
-- [https://api.magnovgomes.me](https://api.magnovgomes.me)
-
-O ambiente de produção utiliza MariaDB hospedado no Azure para persistência dos dados.
+- [https://escola.magnovgomes.me](https://escola.magnovgomes.me)
 
 ## Autor
 
